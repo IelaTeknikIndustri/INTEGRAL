@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { supabaseAdmin } from '@/lib/supabase';
+import { supabaseAdmin, requireStaffAuth } from '@/lib/supabase';
 
 export interface LabLogItem {
   id: string;
@@ -121,7 +121,9 @@ export const GET: APIRoute = async () => {
   }
 };
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, cookies }) => {
+  const auth = requireStaffAuth(request, cookies);
+  if (!auth.authorized) return auth.response!;
   try {
     const body = await request.json();
     const { action } = body;

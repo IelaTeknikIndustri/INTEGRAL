@@ -3870,6 +3870,25 @@ export const prerender = false;
         ].join('\n');
 
         var state = { user: null, stats: {}, mahasiswa: [], bukuPinjam: [], riwayat: [], bukuRusak: [], labLogs: [], templateSurat: null };
+
+        // Otomatis sertakan header token sesi pada seluruh pemanggilan fetch ke /api/
+        (function () {
+            var origFetch = window.fetch;
+            if (!origFetch) return;
+            window.fetch = function (input, init) {
+                var urlStr = typeof input === "string" ? input : (input && input.url ? input.url : "");
+                if (urlStr.indexOf("/api/") === 0 || urlStr.indexOf(window.location.origin + "/api/") === 0) {
+                    init = init || {};
+                    init.credentials = init.credentials || "same-origin";
+                    var headers = new Headers(init.headers || {});
+                    if (state.user && state.user.token && !headers.has("X-Integral-Token")) {
+                        headers.set("X-Integral-Token", state.user.token);
+                    }
+                    init.headers = headers;
+                }
+                return origFetch.call(this, input, init);
+            };
+        })();
         var curKatBuku = "Buku Literatur", pageBuku = 1;
         var filterRakBukuVal = "SEMUA", sortBukuVal = "ID_ASC";
         var selectedBookDetail = null;
@@ -3949,7 +3968,8 @@ export const prerender = false;
             errEl.innerText = "Memverifikasi..."; 
             window.showLoading(true);
 
-            var onLoginSuccess = function (user) {
+            var onLoginSuccess = function (user, token) {
+                if (token) user.token = token;
                 state.user = user;
                 if (remember) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(user)); } catch (e) { } }
                 else { try { localStorage.removeItem(STORAGE_KEY); } catch (e) { } }
@@ -3981,58 +4001,21 @@ export const prerender = false;
             .then(function (res) {
                 window.showLoading(false);
                 if (res.success && res.user) {
-                    onLoginSuccess(res.user);
+                    onLoginSuccess(res.user, res.token || "");
                 } else {
-                    if (u === "admin" && (p === "das12345" || p === "luqman8790")) {
-                        onLoginSuccess({ username: "admin", nama: "Mochammad Luqman Firdaus", peran: "Superadmin" });
-                    } else if (u === "iela" && p === "iela.2027") {
-                        onLoginSuccess({ username: "iela", nama: "Iela (Asisten Lab)", peran: "Aslab" });
-                    } else if (u.length >= 6 || !isNaN(u)) {
-                        var matchMhs = state.mahasiswa.find(function (m) { return m.npm === u; });
-                        var mhsName = matchMhs ? matchMhs.nama : (u === "1411230105" ? "MOCHAMMAD LUQMAN FIRDAUS" : "MAHASISWA TI " + u);
-                        var mhsAngkatan = matchMhs ? matchMhs.angkatan : (u.length >= 6 ? "20" + u.substring(4, 6) : "2023");
-                        onLoginSuccess({
-                            username: u,
-                            nama: mhsName,
-                            npm: u,
-                            angkatan: mhsAngkatan,
-                            status: "Aktif",
-                            email: "mhs" + u + "@unirow.ac.id",
-                            peran: "Mahasiswa"
-                        });
-                    } else {
-                        errEl.innerText = res.message || "Username atau kata sandi tidak cocok!";
-                    }
+                    errEl.innerText = res.message || "Username atau kata sandi tidak cocok!";
                 }
             })
             .catch(function () {
                 window.showLoading(false);
-                if (u === "admin" && (p === "das12345" || p === "luqman8790")) {
-                    onLoginSuccess({ username: "admin", nama: "Mochammad Luqman Firdaus", peran: "Superadmin" });
-                } else if (u === "iela" && p === "iela.2027") {
-                    onLoginSuccess({ username: "iela", nama: "Iela (Asisten Lab)", peran: "Aslab" });
-                } else if (u.length >= 6 || !isNaN(u)) {
-                    var matchMhs = state.mahasiswa.find(function (m) { return m.npm === u; });
-                    var mhsName = matchMhs ? matchMhs.nama : (u === "1411230105" ? "MOCHAMMAD LUQMAN FIRDAUS" : "MAHASISWA TI " + u);
-                    var mhsAngkatan = matchMhs ? matchMhs.angkatan : (u.length >= 6 ? "20" + u.substring(4, 6) : "2023");
-                    onLoginSuccess({
-                        username: u,
-                        nama: mhsName,
-                        npm: u,
-                        angkatan: mhsAngkatan,
-                        status: "Aktif",
-                        email: "mhs" + u + "@unirow.ac.id",
-                        peran: "Mahasiswa"
-                    });
-                } else {
-                    errEl.innerText = "Gagal memverifikasi login.";
-                }
+                errEl.innerText = "Gagal memverifikasi login ke server.";
             });
         };
 
         window.handleLogout = function () {
         alert("Sampai jumpa lagi, Terimakasih!");
             try { localStorage.removeItem(STORAGE_KEY); } catch (e) { }
+            try { fetch('/api/auth/logout', { method: 'POST' }); } catch (e) { }
             state.user = null
             document.getElementById("main-view").style.display = "none";
             document.getElementById("student-view").style.display = "none";
@@ -6660,7 +6643,7 @@ export const prerender = false;
                 var saved = localStorage.getItem(STORAGE_KEY);
                 if (saved) {
                     var user = JSON.parse(saved);
-                    if (user && user.username) {
+                    if (user && user.username && user.token) {
                         state.user = user;
                         document.getElementById("login-view").style.display = "none";
                         if (user.peran === "Mahasiswa") {

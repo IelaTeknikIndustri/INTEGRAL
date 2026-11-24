@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { supabaseAdmin } from '@/lib/supabase';
+import { supabaseAdmin, requireStaffAuth } from '@/lib/supabase';
 
 function parseFlexibleCSV(rawText: string): string[][] {
   let text = rawText.replace(/^\uFEFF/, '').trim();
@@ -49,7 +49,9 @@ function parseFlexibleCSV(rawText: string): string[][] {
   return lines;
 }
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, cookies }) => {
+  const auth = requireStaffAuth(request, cookies);
+  if (!auth.authorized) return auth.response!;
   try {
     const body = await request.json();
     const targetSheet = String(body.targetSheet || 'mahasiswa').trim();

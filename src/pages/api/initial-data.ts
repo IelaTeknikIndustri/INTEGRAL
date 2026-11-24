@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { supabaseAdmin } from '@/lib/supabase';
+import { supabaseAdmin, getAuthenticatedIntegralUser } from '@/lib/supabase';
 import fs from 'fs';
 import path from 'path';
 
@@ -50,7 +50,9 @@ function formatTglIndo(tglVal: string): string {
   return `${dd} ${mm} ${yyyy}`;
 }
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ request, cookies }) => {
+  const authUser = getAuthenticatedIntegralUser(request, cookies);
+  const isStaff = Boolean(authUser && ['superadmin', 'aslab', 'admin'].includes(String(authUser.peran || '').toLowerCase()));
   try {
     // 1. Ambil seluruh koleksi buku dari Supabase
     const { data: collections = [], error: colErr } = await supabaseAdmin
@@ -281,15 +283,20 @@ export const GET: APIRoute = async () => {
           terlambat: cTerlambat,
           dikembalikan: cKembali
         },
-        mahasiswa: students.map((s, idx) => ({
-          no: idx + 1,
-          npm: String(s.npm || '').replace(/\.0$/, ''),
-          nama: s.nama,
-          angkatan: String(s.angkatan || '2023').replace(/\.0$/, ''),
-          status: s.status || 'Aktif',
-          email: s.email || '-',
-          noHp: s.no_hp || '-'
-        })),
+        mahasiswa: students.map((s, idx) => {
+          const cleanNpm = String(s.npm || '').replace(/\.0$/, '');
+          const isOwnStudent = Boolean(authUser && String(authUser.npm || authUser.username || '').replace(/\.0$/, '') === cleanNpm);
+          const canViewPii = isStaff || isOwnStudent;
+          return {
+            no: idx + 1,
+            npm: cleanNpm,
+            nama: s.nama,
+            angkatan: String(s.angkatan || '2023').replace(/\.0$/, ''),
+            status: s.status || 'Aktif',
+            email: canViewPii ? (s.email || '-') : '-',
+            noHp: canViewPii ? (s.no_hp || '-') : '-'
+          };
+        }),
         bukuPinjam: collections.map(c => ({
           id: String(c.id).replace(/\.0$/, ''),
           judul: c.judul,

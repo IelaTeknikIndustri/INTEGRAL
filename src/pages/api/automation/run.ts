@@ -1,8 +1,10 @@
 import type { APIRoute } from 'astro';
-import { supabaseAdmin } from '@/lib/supabase';
+import { supabaseAdmin, requireStaffAuth } from '@/lib/supabase';
 import { sendReminderEmail, type ReminderStage } from '@/lib/email';
 
-export const POST: APIRoute = async () => {
+export const POST: APIRoute = async ({ request, cookies }) => {
+  const auth = requireStaffAuth(request, cookies);
+  if (!auth.authorized) return auth.response!;
   try {
     const now = new Date();
     const todayStr = now.toISOString().split('T')[0];

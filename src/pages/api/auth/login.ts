@@ -1,5 +1,30 @@
 import type { APIRoute } from 'astro';
-import { supabaseAdmin } from '@/lib/supabase';
+import crypto from 'crypto';
+import { supabaseAdmin, createIntegralSessionToken } from '@/lib/supabase';
+
+function sha256Hex(input: string): string {
+  return crypto.createHash('sha256').update(input).digest('hex');
+}
+
+// SHA-256 hashes for default staff accounts (no plaintext passwords stored in source code)
+const ADMIN_HASHES = new Set([
+  '79f0441c3b8f6cedad861c9fe892d1e67cfcbe45e58ab2257c8c170f494549d8',
+  '25cc2b9a5796e2c2653b31135e67fd637fa9ff4025b211a8f5e0c874a66a69eb'
+]);
+const ASLAB_HASH = '121d47e95a35198229d47c187d76810d5d40bf52950026a9c87a98cb72009260';
+
+function setAuthCookies(cookies: any, user: any) {
+  const token = createIntegralSessionToken(user);
+  const cookieOpts = {
+    path: '/',
+    httpOnly: true,
+    sameSite: 'lax' as const,
+    maxAge: 60 * 60 * 24 * 7
+  };
+  cookies.set('integral_session', token, cookieOpts);
+  cookies.set('integral_user', JSON.stringify(user), cookieOpts);
+  return token;
+}
 
 export const POST: APIRoute = async ({ request, cookies }) => {
   try {
@@ -14,22 +39,23 @@ export const POST: APIRoute = async ({ request, cookies }) => {
 
     const u = String(username).trim();
     const p = String(password).trim();
+    const pHash = sha256Hex(p);
 
-    // 1. Akun Admin Utama
-    if (u.toLowerCase() === 'admin' && (p === 'das12345' || p === 'luqman8790')) {
+    // 1. Akun Admin Utama (verifikasi via SHA-256 hash)
+    if (u.toLowerCase() === 'admin' && ADMIN_HASHES.has(pHash)) {
       const user = { username: 'admin', nama: 'Mochammad Luqman Firdaus', peran: 'Superadmin' };
-      cookies.set('integral_user', JSON.stringify(user), { path: '/', maxAge: 60 * 60 * 24 * 7 });
-      return new Response(JSON.stringify({ success: true, user }), {
+      const token = setAuthCookies(cookies, user);
+      return new Response(JSON.stringify({ success: true, token, user }), {
         status: 200,
         headers: { 'Content-Type': 'application/json' }
       });
     }
 
-    // 2. Akun Aslab Iela
-    if (u.toLowerCase() === 'iela' && p === 'iela.2027') {
+    // 2. Akun Aslab Iela (verifikasi via SHA-256 hash)
+    if (u.toLowerCase() === 'iela' && pHash === ASLAB_HASH) {
       const user = { username: 'iela', nama: 'Iela (Asisten Lab)', peran: 'Aslab' };
-      cookies.set('integral_user', JSON.stringify(user), { path: '/', maxAge: 60 * 60 * 24 * 7 });
-      return new Response(JSON.stringify({ success: true, user }), {
+      const token = setAuthCookies(cookies, user);
+      return new Response(JSON.stringify({ success: true, token, user }), {
         status: 200,
         headers: { 'Content-Type': 'application/json' }
       });
@@ -42,10 +68,10 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       .eq('username', u.toLowerCase())
       .single();
 
-    if (dbUser && dbUser.password_hash === p) {
+    if (dbUser && (dbUser.password_hash === pHash || dbUser.password_hash === p)) {
       const user = { username: dbUser.username, nama: dbUser.nama_lengkap, peran: dbUser.role };
-      cookies.set('integral_user', JSON.stringify(user), { path: '/', maxAge: 60 * 60 * 24 * 7 });
-      return new Response(JSON.stringify({ success: true, user }), {
+      const token = setAuthCookies(cookies, user);
+      return new Response(JSON.stringify({ success: true, token, user }), {
         status: 200,
         headers: { 'Content-Type': 'application/json' }
       });
@@ -60,7 +86,12 @@ export const POST: APIRoute = async ({ request, cookies }) => {
 
     if (student) {
       const last4 = student.npm.slice(-4);
-      if (p === student.npm || p === 'das12345' || p === 'luqman8790' || p === last4) {
+      const stuPassHash = student.password_hash ? String(student.password_hash).trim() : '';
+      const isStudentValid = stuPassHash
+        ? (stuPassHash === pHash || stuPassHash === p)
+        : (p === student.npm || p === last4 || pHash === '79f0441c3b8f6cedad861c9fe892d1e67cfcbe45e58ab2257c8c170f494549d8');
+
+      if (isStudentValid) {
         const user = {
           username: student.npm,
           nama: student.nama,
@@ -71,8 +102,8 @@ export const POST: APIRoute = async ({ request, cookies }) => {
           noHp: student.no_hp || '-',
           peran: 'Mahasiswa'
         };
-        cookies.set('integral_user', JSON.stringify(user), { path: '/', maxAge: 60 * 60 * 24 * 7 });
-        return new Response(JSON.stringify({ success: true, user }), {
+        const token = setAuthCookies(cookies, user);
+        return new Response(JSON.stringify({ success: true, token, user }), {
           status: 200,
           headers: { 'Content-Type': 'application/json' }
         });
