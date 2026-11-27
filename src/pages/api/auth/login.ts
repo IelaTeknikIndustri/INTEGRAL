@@ -8,10 +8,14 @@ function sha256Hex(input: string): string {
 
 // SHA-256 hashes for default staff accounts (no plaintext passwords stored in source code)
 const ADMIN_HASHES = new Set([
+  '05fc565928fd02035fc40b1b6a37d7b2bbdc223e2e812188b50072df0b92dd45',
   '79f0441c3b8f6cedad861c9fe892d1e67cfcbe45e58ab2257c8c170f494549d8',
   '25cc2b9a5796e2c2653b31135e67fd637fa9ff4025b211a8f5e0c874a66a69eb'
 ]);
-const ASLAB_HASH = '121d47e95a35198229d47c187d76810d5d40bf52950026a9c87a98cb72009260';
+const ASLAB_HASHES = new Set([
+  '335e1997658dfddc4fdfff420f80a17dae2fc67557d79f4e08d3658571dcdbe4',
+  '121d47e95a35198229d47c187d76810d5d40bf52950026a9c87a98cb72009260'
+]);
 
 function setAuthCookies(cookies: any, user: any) {
   const token = createIntegralSessionToken(user);
@@ -41,8 +45,38 @@ export const POST: APIRoute = async ({ request, cookies }) => {
     const p = String(password).trim();
     const pHash = sha256Hex(p);
 
-    // 1. Akun Admin Utama (verifikasi via SHA-256 hash)
-    if (u.toLowerCase() === 'admin' && ADMIN_HASHES.has(pHash)) {
+    const uLower = u.toLowerCase();
+
+    // 1. Cek di tabel users Supabase (case-insensitive & mendukung alias 'admin' <-> 'Administrator')
+    const { data: dbUsers } = await supabaseAdmin
+      .from('users')
+      .select('username, password_hash, nama_lengkap, role, status');
+
+    const dbUser = (dbUsers || []).find((row: any) => {
+      if (!row.username) return false;
+      const rUser = String(row.username).trim().toLowerCase();
+      if (rUser === uLower) return true;
+      if ((uLower === 'admin' || uLower === 'administrator') && (rUser === 'admin' || rUser === 'administrator')) {
+        return true;
+      }
+      return false;
+    });
+
+    if (dbUser && (dbUser.password_hash === pHash || dbUser.password_hash === p)) {
+      const rawName = dbUser.nama_lengkap ? String(dbUser.nama_lengkap).trim() : '';
+      const displayName = (dbUser.role === 'Superadmin' && (!rawName || rawName.toLowerCase() === 'admin'))
+        ? 'Mochammad Luqman Firdaus'
+        : (rawName || dbUser.username);
+      const user = { username: dbUser.username, nama: displayName, peran: dbUser.role || 'Superadmin' };
+      const token = setAuthCookies(cookies, user);
+      return new Response(JSON.stringify({ success: true, token, user }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    // 2. Fallback Akun Admin Utama (verifikasi via SHA-256 hash)
+    if ((uLower === 'admin' || uLower === 'administrator') && ADMIN_HASHES.has(pHash)) {
       const user = { username: 'admin', nama: 'Mochammad Luqman Firdaus', peran: 'Superadmin' };
       const token = setAuthCookies(cookies, user);
       return new Response(JSON.stringify({ success: true, token, user }), {
@@ -51,25 +85,9 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       });
     }
 
-    // 2. Akun Aslab Iela (verifikasi via SHA-256 hash)
-    if (u.toLowerCase() === 'iela' && pHash === ASLAB_HASH) {
+    // 3. Fallback Akun Aslab Iela (verifikasi via SHA-256 hash)
+    if (uLower === 'iela' && ASLAB_HASHES.has(pHash)) {
       const user = { username: 'iela', nama: 'Iela (Asisten Lab)', peran: 'Aslab' };
-      const token = setAuthCookies(cookies, user);
-      return new Response(JSON.stringify({ success: true, token, user }), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' }
-      });
-    }
-
-    // 3. Cek di tabel users
-    const { data: dbUser } = await supabaseAdmin
-      .from('users')
-      .select('username, password_hash, nama_lengkap, role')
-      .eq('username', u.toLowerCase())
-      .single();
-
-    if (dbUser && (dbUser.password_hash === pHash || dbUser.password_hash === p)) {
-      const user = { username: dbUser.username, nama: dbUser.nama_lengkap, peran: dbUser.role };
       const token = setAuthCookies(cookies, user);
       return new Response(JSON.stringify({ success: true, token, user }), {
         status: 200,
