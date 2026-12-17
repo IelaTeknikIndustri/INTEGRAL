@@ -63,7 +63,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       if (loan && remainingActive.length === 0) {
         await supabaseAdmin
           .from('loans')
-          .update({ status: 'Selesai', tgl_kembali: today })
+          .update({ status: 'Selesai', tgl_kembali: today, total_denda: 0, hari_terlambat: 0 })
           .eq('id', idTransaksi);
         message = 'Buku berhasil dikembalikan dan seluruh transaksi dinyatakan selesai!';
       } else {
@@ -115,7 +115,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       if (loan && remainingActive.length === 0) {
         await supabaseAdmin
           .from('loans')
-          .update({ status: 'Selesai', tgl_kembali: today })
+          .update({ status: 'Selesai', tgl_kembali: today, total_denda: 0, hari_terlambat: 0 })
           .eq('id', idTransaksi);
       }
       const judulBuku = (targetItem?.collections as any)?.judul || 'Buku';

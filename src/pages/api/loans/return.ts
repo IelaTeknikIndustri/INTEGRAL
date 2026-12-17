@@ -51,10 +51,10 @@ export const POST: APIRoute = async ({ request, cookies }) => {
         }
       }
 
-      // Update status loan di Supabase
+      // Update status loan di Supabase & lunasi/reset denda keterlambatan
       await supabaseAdmin
         .from('loans')
-        .update({ status: 'Selesai', tgl_kembali: today })
+        .update({ status: 'Selesai', tgl_kembali: today, total_denda: 0, hari_terlambat: 0 })
         .eq('id', trxId);
 
       return new Response(JSON.stringify({
@@ -90,6 +90,25 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       .from('collections')
       .update({ stok: currentStock + 1 })
       .eq('id', item.collection_id);
+
+    if (item.loan_id) {
+      const { data: siblingItems } = await supabaseAdmin
+        .from('loan_items')
+        .select('id, status')
+        .eq('loan_id', item.loan_id);
+
+      const stillActive = (siblingItems || []).some(it => {
+        const st = String(it.status || '').toLowerCase();
+        return st !== 'dikembalikan' && st !== 'rusak' && st !== 'selesai';
+      });
+
+      if (!stillActive) {
+        await supabaseAdmin
+          .from('loans')
+          .update({ status: 'Selesai', tgl_kembali: today, total_denda: 0, hari_terlambat: 0 })
+          .eq('id', item.loan_id);
+      }
+    }
 
     return new Response(JSON.stringify({
       success: true,

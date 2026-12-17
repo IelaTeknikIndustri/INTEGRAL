@@ -4923,7 +4923,7 @@ export const prerender = false;
                         badgeHtml = '<span class="pill pill-aktif">⏱ Aktif</span>';
                     }
 
-                    var dendaHtml = (r.denda && r.denda !== '-' && r.denda !== '0')
+                    var dendaHtml = (st !== 'dikembalikan' && r.denda && r.denda !== '-' && r.denda !== '0')
                         ? '<span class="denda-tag">' + r.denda + '</span>'
                         : '<span style="color:var(--text-subtle);">-</span>';
 
@@ -4955,7 +4955,7 @@ export const prerender = false;
             document.getElementById("mdl-status").innerText = r.status.toUpperCase();
 
             var dendaBox = document.getElementById("mdl-denda-box");
-            if (r.status === "terlambat" || (r.denda && r.denda !== "-" && r.denda !== "0")) {
+            if (r.status !== "dikembalikan" && (r.status === "terlambat" || (r.denda && r.denda !== "-" && r.denda !== "0"))) {
                 dendaBox.style.display = "block";
                 document.getElementById("mdl-denda-val").innerText = r.denda;
                 var nominal = Number(r.denda.replace(/[^0-9]/g, "")) || 0;

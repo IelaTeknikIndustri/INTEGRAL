@@ -116,8 +116,8 @@ export const GET: APIRoute = async ({ request, cookies }) => {
 
         const rawSt = (nl.status || 'aktif').toLowerCase();
         let st = (rawSt === 'selesai' || rawSt === 'kembali' || rawSt === 'dikembalikan') ? 'dikembalikan' : (rawSt === 'dipinjam' ? 'aktif' : rawSt);
-        let dendaNominal = Number(nl.total_denda || 0);
-        let hariTelat = Number(nl.hari_terlambat || 0);
+        let dendaNominal = st === 'dikembalikan' ? 0 : Number(nl.total_denda || 0);
+        let hariTelat = st === 'dikembalikan' ? 0 : Number(nl.hari_terlambat || 0);
 
         // Kalkulasi denda real-time untuk pinjaman yang belum dikembalikan
         if (st !== 'dikembalikan' && nl.batas_kembali) {
@@ -201,6 +201,8 @@ export const GET: APIRoute = async ({ request, cookies }) => {
           const tglKembali = row[9]?.trim() || '-';
 
           const status = (rawStatus === 'selesai' || rawStatus === 'kembali') ? 'dikembalikan' : rawStatus;
+          const cleanDenda = status === 'dikembalikan' ? '-' : denda;
+          const cleanHariTelat = status === 'dikembalikan' ? '0' : hariTerlambat;
 
           riwayat.push({
             noUrut: riwayat.length + 1,
@@ -212,8 +214,8 @@ export const GET: APIRoute = async ({ request, cookies }) => {
             batasKembali: formatTglIndo(batasKembaliRaw),
             tglHarusKembali: batasKembaliRaw.split(' ')[0],
             status: status,
-            denda: denda,
-            hariTerlambat: hariTerlambat,
+            denda: cleanDenda,
+            hariTerlambat: cleanHariTelat,
             lastReminder: lastReminder,
             detailBuku: detailBuku,
             tglKembali: formatTglIndo(tglKembali)
