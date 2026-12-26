@@ -1,15 +1,15 @@
 ---
-export const prerender = false;
+export const prerender = true;
 ---
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="cb" data-palette="ocean">
 
 <head>
     <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="/brand/integral-symbol-brand.svg">
         <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <title>INTEGRAL - Industrial Integrated Library</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
         <style is:global>
@@ -159,7 +159,7 @@ export const prerender = false;
         font-size: 13.5px;
         font-weight: 500;
         cursor: pointer;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         text-align: left;
     }
 
@@ -182,7 +182,7 @@ export const prerender = false;
     .nav-item svg {
         flex-shrink: 0;
         opacity: 0.75;
-        transition: all 0.2s ease;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
     }
 
     .nav-item:hover svg {
@@ -241,7 +241,7 @@ export const prerender = false;
         cursor: pointer;
         padding: 0;
         line-height: 1;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
 
     .btn-mobile-menu:hover {
@@ -310,7 +310,7 @@ export const prerender = false;
         justify-content: center;
         font-size: 15px;
         color: var(--text);
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
 
     .btn-icon:hover, .btn-theme-toggle:hover {
@@ -374,7 +374,7 @@ export const prerender = false;
         font-size: 12.5px;
         font-weight: 600;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
 
     .btn-logout:hover {
@@ -472,7 +472,7 @@ export const prerender = false;
         font-size: 12px;
         font-weight: 600;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
         box-sizing: border-box;
     }
 
@@ -534,7 +534,7 @@ export const prerender = false;
         background: var(--input-bg);
         color: var(--text);
         margin-bottom: 12px;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
 
     .inp:focus {
@@ -588,7 +588,7 @@ export const prerender = false;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
         background-repeat: no-repeat;
         background-position: right 10px center;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
 
     .select-clean:focus {
@@ -623,7 +623,7 @@ export const prerender = false;
         font-size: 13px;
         outline: none;
         width: 240px;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
 
     .search-inp:focus {
@@ -655,7 +655,7 @@ export const prerender = false;
         background: transparent;
         border: none;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
 
     .tab-btn:hover {
@@ -681,7 +681,7 @@ export const prerender = false;
         border: 1px solid var(--border);
         color: var(--text-muted);
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
 
     .filter-pill:hover {
@@ -714,7 +714,7 @@ export const prerender = false;
         justify-content: center;
         gap: 6px;
         white-space: nowrap;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
         border: 1px solid transparent;
         line-height: 1;
     }
@@ -771,7 +771,7 @@ export const prerender = false;
         font-size: 12px;
         font-weight: 600;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
         line-height: 1;
     }
     .btn-table-action:hover {
@@ -976,7 +976,7 @@ export const prerender = false;
         font-size: 12px;
         font-weight: 600;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -1018,7 +1018,7 @@ export const prerender = false;
         border-radius: var(--radius-xl);
         padding: 34px 20px 28px 20px;
         cursor: pointer;
-        transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: background-color 0.22s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.22s cubic-bezier(0.4, 0, 0.2, 1), color 0.22s cubic-bezier(0.4, 0, 0.2, 1), transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -1124,7 +1124,7 @@ export const prerender = false;
         background: var(--surface);
         color: var(--text);
         font-size: 13px;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
         display: flex;
         flex-direction: column;
         gap: 4px;
@@ -1277,7 +1277,7 @@ export const prerender = false;
         border-radius: var(--radius-lg);
         padding: 18px 20px;
         box-shadow: var(--shadow-xs);
-        transition: all 0.2s ease;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
         position: relative;
         overflow: hidden;
     }
@@ -1345,7 +1345,6 @@ export const prerender = false;
         position: fixed;
         inset: 0;
         background: rgba(15, 23, 42, 0.6);
-        backdrop-filter: blur(4px);
         align-items: center;
         justify-content: center;
         z-index: 10000;
@@ -1436,7 +1435,7 @@ export const prerender = false;
         font-size: 14px;
         font-weight: 700;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
 
     .btn-login:hover {
@@ -1466,7 +1465,6 @@ export const prerender = false;
         position: fixed;
         inset: 0;
         background: rgba(15, 23, 42, 0.65);
-        backdrop-filter: blur(4px);
         z-index: 99999;
         align-items: center;
         justify-content: center;
@@ -1575,7 +1573,7 @@ export const prerender = false;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
 
     .book-student-card:hover {
@@ -1602,7 +1600,7 @@ export const prerender = false;
         color: var(--text-muted);
         cursor: pointer;
         white-space: nowrap;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
 
     .cluster-chip-btn.active {
@@ -1636,7 +1634,7 @@ export const prerender = false;
         color: var(--text);
         cursor: pointer;
         text-align: center;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
 
     .quick-student-btn:hover {
@@ -1701,7 +1699,7 @@ export const prerender = false;
         font-weight: 600;
         color: var(--text-muted);
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
 
     .top-nav-btn:hover {
@@ -1745,7 +1743,7 @@ export const prerender = false;
         justify-content: space-between;
         gap: 12px;
         cursor: pointer;
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .book-student-card:hover {
@@ -1831,7 +1829,7 @@ export const prerender = false;
             font-weight: 600;
             cursor: pointer;
             padding: 4px 8px;
-            transition: all 0.15s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
         }
         .nav-tab-student.active {
             color: var(--accent);
@@ -1880,7 +1878,7 @@ export const prerender = false;
         .segmented-tabs, .btn, .btn-table-action, #loading, #toast, 
         .student-topbar, .student-bottom-nav, .no-print,
         .modal-overlay, .modal-backdrop, .modal-card, .modal-box,
-        #modalBebas, #modalTemplateEditor, #modalAutoTrigger, #modalImport, #modalDetail, #modalStuDenah, #modalEmailReminder,
+        #modalBebas, #modalTemplateEditor, #modalImport, #modalDetail, #modalStuDenah, #modalEmailReminder,
         #login-view, #mobile-overlay {
             display: none !important;
             visibility: hidden !important;
@@ -1990,7 +1988,7 @@ export const prerender = false;
         background: transparent;
         color: var(--text-muted);
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
     .tab-btn-tpl:hover {
         color: var(--text);
@@ -2017,7 +2015,7 @@ export const prerender = false;
         border-radius: var(--radius-lg);
         padding: 20px;
         box-shadow: var(--shadow-xs);
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -2138,7 +2136,7 @@ export const prerender = false;
         border: 1px solid #D97706 !important;
         font-weight: 700 !important;
         box-shadow: 0 2px 6px rgba(234, 88, 12, 0.3) !important;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
         cursor: pointer;
     }
     .btn-checkout-lab:hover {
@@ -2163,7 +2161,7 @@ export const prerender = false;
         align-items: center !important;
         gap: 5px !important;
         box-shadow: 0 2px 5px rgba(234, 88, 12, 0.25) !important;
-        transition: all 0.15s ease !important;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease !important;
         line-height: 1 !important;
     }
     .btn-table-checkout:hover {
@@ -2186,9 +2184,12 @@ export const prerender = false;
     }
 
 </style>
+    <link rel="stylesheet" href="/themes/corbel-lookout.css?v=2026-corbel-v2">
 </head>
 
 <body>
+
+    <div class="cb-mesh" aria-hidden="true"><i></i><i></i><i></i></div>
 
     <div id="loading">
         <div style="text-align:center;">
@@ -2198,28 +2199,94 @@ export const prerender = false;
     <div id="toast"></div>
 
     <div id="login-view">
-        <div style="position:absolute; top:20px; right:20px;">
-            <button class="btn-theme-toggle" onclick="window.toggleTheme()" title="Ganti Mode Gelap / Terang">
+        <div class="lk-top-controls">
+            <div class="cb-palette-switcher" role="radiogroup" aria-label="Pilih palet warna">
+                <button type="button" class="cb-pal-btn" data-set-palette="ocean" role="radio" aria-checked="true" onclick="window.setPalette('ocean')" title="Palet Ocean"><span class="cb-pal-dot ocean"></span></button>
+                <button type="button" class="cb-pal-btn" data-set-palette="pastel" role="radio" aria-checked="false" onclick="window.setPalette('pastel')" title="Palet Pastel"><span class="cb-pal-dot pastel"></span></button>
+                <button type="button" class="cb-pal-btn" data-set-palette="sage" role="radio" aria-checked="false" onclick="window.setPalette('sage')" title="Palet Sage"><span class="cb-pal-dot sage"></span></button>
+                <button type="button" class="cb-pal-btn" data-set-palette="mono" role="radio" aria-checked="false" onclick="window.setPalette('mono')" title="Palet Mono"><span class="cb-pal-dot mono"></span></button>
+            </div>
+            <button type="button" class="btn-theme-toggle" onclick="window.toggleTheme(event)" title="Ganti Mode Gelap / Terang">
                 <span id="login-theme-toggle-icon">🌙</span>
             </button>
         </div>
-        <div class="login-card">
-            <div class="login-uni-badge"><span class="pulse-dot"></span> TEKNIK INDUSTRI • UNIROW</div>
-            <img src="/brand/integral-logo-stacked-dark.svg" alt="INTEGRAL" class="login-logo" onerror="this.onerror=null; this.src='/logo-login.png';">
-            <div class="login-title-sub">Ruang Baca &amp; Sirkulasi Perpustakaan Terpadu</div>
-            <input type="text" id="login-user" class="inp" placeholder="Username atau NPM" autocomplete="username" onkeydown="if(event.key==='Enter') window.handleLogin()">
-            <input type="password" id="login-pass" class="inp" placeholder="Kata Sandi" autocomplete="current-password" onkeydown="if(event.key==='Enter') window.handleLogin()">
-            <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px; padding:0 4px; text-align:left;">
-                <input type="checkbox" id="login-remember" checked style="accent-color: var(--accent); cursor:pointer;">
-                <label for="login-remember"
-                    style="font-size:12.5px; color:#64748B; font-weight:600; cursor:pointer;">Ingat saya di perangkat
-                    ini</label>
+        <div class="lk-card" id="lookout-card">
+            <div class="lk-left">
+                <div class="login-uni-badge"><span class="pulse-dot"></span> TEKNIK INDUSTRI • UNIROW</div>
+                <img src="/brand/integral-logo-stacked-dark.svg" alt="INTEGRAL" class="login-logo" onerror="this.onerror=null; this.src='/logo-login.png';">
+                <div id="lookout-host" data-slot="lookout">
+                    <svg viewBox="0 0 120 120" width="176" height="176" aria-hidden="true" focusable="false" style="display:block; overflow:visible;">
+                        <defs>
+                            <clipPath id="lookout-clip-0"><ellipse cx="41" cy="64" rx="13.5" ry="15.5"></ellipse></clipPath>
+                            <clipPath id="lookout-clip-1"><ellipse cx="79" cy="64" rx="13.5" ry="15.5"></ellipse></clipPath>
+                        </defs>
+                        <circle cx="60" cy="62" r="52" class="lk-head" stroke-width="1.5"></circle>
+                        <g data-slot="eye">
+                            <ellipse cx="41" cy="64" rx="13.5" ry="15.5" class="lk-eye-bg" stroke-width="1"></ellipse>
+                            <g id="pupil-0">
+                                <circle cx="41" cy="64" r="7.5" class="lk-iris"></circle>
+                                <circle cx="41" cy="64" r="3.6" class="lk-pupil-core"></circle>
+                                <circle cx="38.4" cy="61" r="2" class="lk-glint" opacity="0.95"></circle>
+                            </g>
+                            <g clip-path="url(#lookout-clip-0)">
+                                <rect id="lid-0" x="26" y="48" width="30" height="34" class="lk-lid" style="transform: translateY(-30px);"></rect>
+                            </g>
+                        </g>
+                        <g data-slot="eye">
+                            <ellipse cx="79" cy="64" rx="13.5" ry="15.5" class="lk-eye-bg" stroke-width="1"></ellipse>
+                            <g id="pupil-1">
+                                <circle cx="79" cy="64" r="7.5" class="lk-iris"></circle>
+                                <circle cx="79" cy="64" r="3.6" class="lk-pupil-core"></circle>
+                                <circle cx="76.4" cy="61" r="2" class="lk-glint" opacity="0.95"></circle>
+                            </g>
+                            <g clip-path="url(#lookout-clip-1)">
+                                <rect id="lid-1" x="64" y="48" width="30" height="34" class="lk-lid" style="transform: translateY(-30px);"></rect>
+                            </g>
+                        </g>
+                        <path id="brow-left" d="M30 44 Q41 38.5 52 44" fill="none" stroke-width="2.6" stroke-linecap="round" class="lk-brow brow-path" style="transform: translateY(0); transform-origin: 41px 42px;"></path>
+                        <path id="brow-right" d="M68 44 Q79 38.5 90 44" fill="none" stroke-width="2.6" stroke-linecap="round" class="lk-brow brow-path" style="transform: translateY(0); transform-origin: 79px 42px;"></path>
+                        <path id="mouth" d="M52 91 Q60 93.5 68 91 Q60 93.5 52 91" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="lk-mouth mouth-path"></path>
+                    </svg>
+                </div>
+                <p class="lk-caption">Aku ikut membaca saat kamu mengetik, dan memalingkan mata saat kata sandi diisi.</p>
             </div>
-            <button onclick="window.handleLogin()" class="btn-login">Masuk Sistem</button>
-            <div id="login-err" style="color:#EF4444; font-size:12px; margin-top:12px; font-weight:600; min-height:16px;"></div>
-            <div class="login-footer-hint">
-                🔑 Staf: <code>admin</code> / <code>iela</code> &bull; Mahasiswa: Masukkan <code>NPM</code>
-            </div>
+            <form class="lk-right" id="login-form" novalidate onsubmit="event.preventDefault(); window.handleLogin();">
+                <div class="lk-heading">
+                    <h1>Selamat datang kembali</h1>
+                    <p>Ruang Baca &amp; Sirkulasi Perpustakaan Terpadu</p>
+                </div>
+                <label class="lk-field">
+                    <span>Username atau NPM</span>
+                    <input type="text" id="login-user" class="lk-input" placeholder="admin / iela / NPM mahasiswa" autocomplete="username">
+                </label>
+                <label class="lk-field">
+                    <span>Kata Sandi</span>
+                    <span class="lk-pass-wrap">
+                        <input type="password" id="login-pass" class="lk-input" placeholder="Masukkan kata sandi" autocomplete="current-password">
+                        <button type="button" id="show-password" class="lk-eye-btn" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                            <svg id="icon-eye" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg id="icon-eye-off" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" class="hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 3l18 18"></path>
+                                <path d="M10.6 5.2A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1"></path>
+                                <path d="M6.6 6.6A17.9 17.9 0 0 0 2 12s3.5 7 10 7a10.7 10.7 0 0 0 4.3-.9"></path>
+                                <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path>
+                            </svg>
+                        </button>
+                    </span>
+                </label>
+                <label class="lk-remember">
+                    <input type="checkbox" id="login-remember" checked>
+                    <span>Ingat saya di perangkat ini</span>
+                </label>
+                <button type="submit" class="lk-submit">Masuk Sistem</button>
+                <div id="login-err" aria-live="polite"></div>
+                <div class="login-footer-hint">
+                    🔑 Staf: <code>admin</code> / <code>iela</code> &bull; Mahasiswa: Masukkan <code>NPM</code>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -2287,11 +2354,17 @@ export const prerender = false;
                     </div>
                 </div>
                 <div class="header-right">
+                    <div class="cb-palette-switcher" role="radiogroup" aria-label="Pilih palet warna">
+                        <button type="button" class="cb-pal-btn" data-set-palette="ocean" role="radio" aria-checked="true" onclick="window.setPalette('ocean')" title="Palet Ocean"><span class="cb-pal-dot ocean"></span></button>
+                        <button type="button" class="cb-pal-btn" data-set-palette="pastel" role="radio" aria-checked="false" onclick="window.setPalette('pastel')" title="Palet Pastel"><span class="cb-pal-dot pastel"></span></button>
+                        <button type="button" class="cb-pal-btn" data-set-palette="sage" role="radio" aria-checked="false" onclick="window.setPalette('sage')" title="Palet Sage"><span class="cb-pal-dot sage"></span></button>
+                        <button type="button" class="cb-pal-btn" data-set-palette="mono" role="radio" aria-checked="false" onclick="window.setPalette('mono')" title="Palet Mono"><span class="cb-pal-dot mono"></span></button>
+                    </div>
                     <div class="clock-badge">
                         <span class="pulse-dot"></span>
                         <span id="header-clock">--:--:-- WIB</span>
                     </div>
-                    <button class="btn-icon" onclick="window.toggleTheme()" title="Ganti Mode Gelap / Terang">
+                    <button type="button" class="btn-icon" onclick="window.toggleTheme(event)" title="Ganti Mode Gelap / Terang">
                         <span id="theme-toggle-icon">🌙</span>
                     </button>
                 </div>
@@ -2306,10 +2379,8 @@ export const prerender = false;
                             <h1 id="dashboard-welcome-title">Selamat Datang di INTEGRAL</h1>
                             <p>Pusat pengelolaan sirkulasi, otomasi pengingat, dan koleksi perpustakaan.</p>
                         </div>
-                        <div class="dashboard-clock" aria-label="Waktu saat ini">
-                            <div class="dashboard-clock-date" id="dashboard-clock-date"></div>
-                            <time class="dashboard-clock-time" id="dashboard-clock-time" aria-live="off"></time>
-                            <div class="dashboard-clock-zone">Waktu Indonesia Barat (WIB)</div>
+                        <div class="dashboard-clock" aria-label="Tanggal hari ini" style="padding:10px 16px;">
+                            <div class="dashboard-clock-date" id="dashboard-clock-date" style="font-size:13px; font-weight:700;"></div>
                         </div>
                     </section>
                     <div class="actions-bar">
@@ -2328,20 +2399,12 @@ export const prerender = false;
                             </summary>
                             <div class="actions-menu-panel" id="dashboard-action-options"
                                 aria-label="Pilihan aksi dashboard">
-                                <button type="button" class="action-menu-item"
-                                    onclick="window.openBebasPustaka()">📜 Bebas Pustaka</button>
                                 <button type="button" class="action-menu-item" id="btn-template-surat"
                                     onclick="window.openEditorTemplateSurat()">⚙️ Desain Template Surat</button>
                                 <button type="button" class="action-menu-item"
-                                    onclick="window.syncDenda()">🔄 Update Denda</button>
-                                <button type="button" class="action-menu-item"
                                     onclick="window.eksekusiBotReminder()">📧 Bot Reminder</button>
-                                <button type="button" class="action-menu-item" id="btn-auto-trigger"
-                                    onclick="window.openModalAutoTrigger()">⏰ Otomatisasi (08:00)</button>
                                 <button type="button" class="action-menu-item" id="btn-import-dash"
                                     onclick="window.openModalImport()">📤 Import Data</button>
-                                <button type="button" class="action-menu-item action-menu-item-danger"
-                                    id="btn-clean-dup" onclick="window.cleanDuplicates()">🧹 Bersihkan Data Ganda</button>
                             </div>
                         </details>
                     </div>
@@ -2413,6 +2476,7 @@ export const prerender = false;
                             </div>
                         </div>
                     </div>
+                    <section id="cb-analytics-grid" class="cb-analytics-grid" aria-label="Analitik Ruang Baca dan Laboratorium"></section>
                 </div>
 
 <div id="page-buku" style="display:none;">
@@ -2496,7 +2560,7 @@ export const prerender = false;
                             <div class="search-actions-group">
                                 <div class="search-input-wrapper">
                                     <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                                    <input type="text" id="cari-buku-inp" class="search-inp" placeholder="Cari judul, penulis, atau ID..." oninput="window.renderTabelBuku()">
+                                    <input type="text" id="cari-buku-inp" class="search-inp" placeholder="Cari judul, penulis, atau ID..." oninput="window.debouncedRenderBuku()">
                                 </div>
                             </div>
                         </div>
@@ -2541,7 +2605,7 @@ export const prerender = false;
                         <div class="search-actions-group">
                             <div class="search-input-wrapper">
                                 <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                                <input type="text" id="cari-mhs-inp" class="search-inp" placeholder="Cari nama atau NPM..." oninput="window.renderTabelMhs()">
+                                <input type="text" id="cari-mhs-inp" class="search-inp" placeholder="Cari nama atau NPM..." oninput="window.debouncedRenderMhs()">
                             </div>
                             <button class="btn btn-outline" id="btn-import-mhs" onclick="window.openModalImport()" title="Import Data Mahasiswa">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
@@ -2626,7 +2690,7 @@ export const prerender = false;
                                 <div class="search-actions-group">
                                     <div class="search-input-wrapper">
                                         <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                                        <input type="text" id="cari-buku-grid" class="search-inp" placeholder="Cari judul/penulis..." oninput="window.renderBookGrid()">
+                                        <input type="text" id="cari-buku-grid" class="search-inp" placeholder="Cari judul/penulis..." oninput="window.debouncedRenderBookGrid()">
                                     </div>
                                 </div>
                             </div>
@@ -2651,7 +2715,7 @@ export const prerender = false;
                             <div class="search-actions-group">
                                 <div class="search-input-wrapper">
                                     <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                                    <input type="text" id="cari-riwayat-inp" class="search-inp" placeholder="Cari nama peminjam / judul..." oninput="window.renderTabelRiwayat()">
+                                    <input type="text" id="cari-riwayat-inp" class="search-inp" placeholder="Cari nama peminjam / judul..." oninput="window.debouncedRenderRiwayat()">
                                 </div>
                                 <button class="btn btn-outline" onclick="window.exportExcelRiwayat()" title="Ekspor Riwayat Peminjaman ke Excel (.xls) rapi &amp; bergaris">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
@@ -2749,7 +2813,7 @@ export const prerender = false;
                             </select>
                         </div>
                         <div class="search-actions-group">
-                            <input type="text" id="inp-search-lab" class="search-inp" placeholder="Cari peminjam, keperluan, atau aslab..." oninput="window.filterLabPage()">
+                            <input type="text" id="inp-search-lab" class="search-inp" placeholder="Cari peminjam, keperluan, atau aslab..." oninput="window.debouncedFilterLab()">
                         </div>
                     </div>
 
@@ -2826,8 +2890,14 @@ export const prerender = false;
                 </button>
             </nav>
 
-            <div style="display:flex; align-items:center; gap:12px;">
-                <button class="btn-icon" onclick="window.toggleTheme()" title="Ganti Mode Gelap / Terang">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div class="cb-palette-switcher" role="radiogroup" aria-label="Pilih palet warna">
+                    <button type="button" class="cb-pal-btn" data-set-palette="ocean" role="radio" aria-checked="true" onclick="window.setPalette('ocean')" title="Palet Ocean"><span class="cb-pal-dot ocean"></span></button>
+                    <button type="button" class="cb-pal-btn" data-set-palette="pastel" role="radio" aria-checked="false" onclick="window.setPalette('pastel')" title="Palet Pastel"><span class="cb-pal-dot pastel"></span></button>
+                    <button type="button" class="cb-pal-btn" data-set-palette="sage" role="radio" aria-checked="false" onclick="window.setPalette('sage')" title="Palet Sage"><span class="cb-pal-dot sage"></span></button>
+                    <button type="button" class="cb-pal-btn" data-set-palette="mono" role="radio" aria-checked="false" onclick="window.setPalette('mono')" title="Palet Mono"><span class="cb-pal-dot mono"></span></button>
+                </div>
+                <button type="button" class="btn-icon" onclick="window.toggleTheme(event)" title="Ganti Mode Gelap / Terang">
                     <span id="stu-theme-toggle-icon">🌙</span>
                 </button>
                 <div style="text-align:right;">
@@ -2947,27 +3017,9 @@ export const prerender = false;
                         <div class="search-actions-group" style="flex:1; justify-content:flex-end;">
                             <div class="search-input-wrapper" style="width:100%; max-width:340px;">
                                 <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                                <input type="text" id="stu-opac-search" class="search-inp" style="width:100%;" placeholder="Cari judul buku, penulis, topik skripsi..." oninput="window.stuRenderOpacCatalog()">
+                                <input type="text" id="stu-opac-search" class="search-inp" style="width:100%;" placeholder="Cari judul buku, penulis, topik skripsi..." oninput="window.debouncedStuOpac()">
                             </div>
                         </div>
-                    </div>
-
-                    <div
-                        style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:6px; text-transform:uppercase;">
-                        Klaster Keahlian Teknik Industri:</div>
-                    <div class="cluster-filter-scroll">
-                        <button class="cluster-chip-btn active" onclick="window.stuFilterKlaster('SEMUA')">Semua
-                            Klaster</button>
-                        <button class="cluster-chip-btn" onclick="window.stuFilterKlaster('ERGONOMI')">Ergonomi &amp;
-                            K3</button>
-                        <button class="cluster-chip-btn" onclick="window.stuFilterKlaster('MANUFAKTUR')">Manufaktur
-                            &amp; Lean</button>
-                        <button class="cluster-chip-btn" onclick="window.stuFilterKlaster('KUALITAS')">Pengendalian
-                            Kualitas</button>
-                        <button class="cluster-chip-btn" onclick="window.stuFilterKlaster('SUPPLY_CHAIN')">Supply
-                            Chain</button>
-                        <button class="cluster-chip-btn" onclick="window.stuFilterKlaster('RISET_OPERASI')">Riset
-                            Operasi</button>
                     </div>
 
                     <div class="catalog-student-grid" id="stu-grid-opac"></div>
@@ -3052,9 +3104,9 @@ export const prerender = false;
         </div>
     </div>
 
-    <!-- MODAL DETAIL TRANSAKSI -->
-    <div class="modal-overlay" id="modalDetail">
-        <div class="modal-card" style="max-width:520px;">
+    <!-- MODAL DETAIL TRANSAKSI (Slide-Over Side-Sheet Drawer) -->
+    <div class="modal-overlay cb-drawer-mode" id="modalDetail">
+        <div class="modal-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                 <div
                     style="display:flex; align-items:center; gap:8px; font-size:17px; font-weight:800; color:var(--text);">
@@ -3085,6 +3137,8 @@ export const prerender = false;
                 <span id="mdl-status" class="pill pill-aktif">AKTIF</span>
             </div>
 
+            <ol id="mdl-stepper" class="cb-stepper" aria-label="Alur Status Peminjaman"></ol>
+
             <div id="mdl-denda-box"
                 style="display:none; background:#FFF1F2; border:1px solid #FECDD3; border-radius:12px; padding:12px 14px; margin-bottom:14px;">
                 <div style="display:flex; align-items:center; gap:6px; font-size:15px; font-weight:800; color:#DC2626;">
@@ -3105,9 +3159,9 @@ export const prerender = false;
         </div>
     </div>
 
-    <!-- MODAL DETAIL BUKU -->
-    <div class="modal-overlay" id="modalDetailBuku">
-        <div class="modal-card" style="max-width:480px;">
+    <!-- MODAL DETAIL BUKU (Slide-Over Side-Sheet Drawer) -->
+    <div class="modal-overlay cb-drawer-mode" id="modalDetailBuku">
+        <div class="modal-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
                 <h3 style="font-size:16px; color:var(--text);">📖 Rincian Koleksi Buku</h3>
                 <span onclick="document.getElementById('modalDetailBuku').style.display='none'"
@@ -3407,108 +3461,6 @@ export const prerender = false;
         </div>
     </div>
 
-    <!-- MODAL OTOMATISASI HARIAN (08:00 WIB) -->
-    <div class="modal-overlay" id="modalAutoTrigger">
-        <div class="modal-card" style="max-width:540px; padding:24px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:12px;">
-                <div style="display:flex; align-items:center; gap:10px;">
-                    <div style="width:38px; height:38px; border-radius:10px; background:rgba(99, 102, 241, 0.15); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:18px;">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                    </div>
-                    <div>
-                        <h3 style="font-size:16px; font-weight:800; color:var(--text); margin:0;">Otomatisasi Harian (08:00 WIB)</h3>
-                        <span style="font-size:11.5px; color:var(--text-muted);">Sirkulasi Terjadwal, Audit Denda &amp; Pengingat Terintegrasi</span>
-                    </div>
-                </div>
-                <button type="button" onclick="document.getElementById('modalAutoTrigger').style.display='none'" class="btn-icon" style="border:none;" title="Tutup">&times;</button>
-            </div>
-            
-            <!-- Status Card -->
-            <div style="background:var(--card-subtle); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:16px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                    <span style="font-size:11.5px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;">STATUS SISTEM:</span>
-                    <span id="auto-trigger-status-badge" class="pill pill-aktif" style="font-size:11px; padding:3px 10px;">
-                        <span class="pulse-dot" style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#10B981; margin-right:5px;"></span>
-                        Memeriksa...
-                    </span>
-                </div>
-                <div style="font-size:12.5px; color:var(--text); line-height:1.6;">
-                    <div style="display:flex; justify-content:space-between;">
-                        <span style="color:var(--text-muted);">Jadwal Eksekusi:</span>
-                        <strong>Setiap Hari pukul 08:00 WIB (UTC+7)</strong>
-                    </div>
-                    <div style="display:flex; justify-content:space-between; margin-top:4px;">
-                        <span style="color:var(--text-muted);">Riwayat Terakhir:</span>
-                        <strong id="auto-trigger-last-run" style="color:var(--accent); font-family:var(--font-mono); font-size:12px;">-</strong>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Pillars -->
-            <div style="margin-bottom:16px;">
-                <div style="font-size:11.5px; font-weight:700; color:var(--text); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">Siklus yang Dijalankan Otomatis:</div>
-                <div style="display:flex; flex-direction:column; gap:8px;">
-                    <div style="display:flex; align-items:flex-start; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
-                        <div style="color:#6366F1; margin-top:2px;">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-                        </div>
-                        <div>
-                            <strong style="font-size:12.5px; color:var(--text); display:block;">Audit &amp; Update Denda Riil</strong>
-                            <span style="font-size:11.5px; color:var(--text-muted); line-height:1.4;">Memindai transaksi aktif, menghitung keterlambatan (Rp 1.000/hari), dan mengupdate tagihan secara akurat.</span>
-                        </div>
-                    </div>
-
-                    <div style="display:flex; align-items:flex-start; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
-                        <div style="color:#10B981; margin-top:2px;">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        </div>
-                        <div>
-                            <strong style="font-size:12.5px; color:var(--text); display:block;">Bot Pengingat Sirkulasi</strong>
-                            <span style="font-size:11.5px; color:var(--text-muted); line-height:1.4;">Mendeteksi buku yang mendekati atau telah melampaui batas pinjam dan menyusun antrean reminder resmi.</span>
-                        </div>
-                    </div>
-
-                    <div style="display:flex; align-items:flex-start; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
-                        <div style="color:#F59E0B; margin-top:2px;">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                        </div>
-                        <div>
-                            <strong style="font-size:12.5px; color:var(--text); display:block;">Validasi Bebas Pustaka Otomatis</strong>
-                            <span style="font-size:11.5px; color:var(--text-muted); line-height:1.4;">Menyinkronkan kelayakan pendaftaran yudisium bagi seluruh mahasiswa aktif di sistem.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Result Box -->
-            <div id="auto-trigger-run-result" style="display:none; margin-bottom:16px; background:var(--card-subtle); border:1px solid #10B981; border-radius:10px; padding:12px; font-size:12px;">
-                <div style="font-weight:700; color:#10B981; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span id="auto-run-result-title">Hasil Audit Sirkulasi</span>
-                </div>
-                <div id="auto-run-result-desc" style="color:var(--text); line-height:1.5;"></div>
-            </div>
-
-            <!-- Bottom Actions -->
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-top:1px solid var(--border); padding-top:16px;">
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button type="button" class="btn btn-outline" onclick="window.eksekusiAutoTriggerManual()" style="font-size:12px;" id="btn-run-auto-now">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                        <span>Uji Coba Audit</span>
-                    </button>
-                    <button type="button" class="btn btn-outline" onclick="window.openModalEmailReminder()" style="font-size:12px;" title="Lihat Pratinjau & Tes Kirim Email">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        <span>Tes Kirim Email</span>
-                    </button>
-                </div>
-                <div style="display:flex; gap:8px;">
-                    <button type="button" id="btn-toggle-auto-trigger" class="btn btn-outline" style="font-size:12px;" onclick="window.toggleAutoTrigger()">
-                        <span>Nonaktifkan Otomatisasi</span>
-                    </button>
-                    <button type="button" class="btn btn-ghost" onclick="document.getElementById('modalAutoTrigger').style.display='none'" style="font-size:12px;">Tutup</button>
-                </div>
-            </div>
-
     <!-- MODAL PRATINJAU & PENGUJIAN EMAIL REMINDER -->
     <div class="modal-backdrop" id="modalEmailReminder" style="display:none; align-items:center; justify-content:center; z-index:9999;">
         <div class="modal-box" style="max-width:720px; width:95%; max-height:90vh; display:flex; flex-direction:column; padding:24px;">
@@ -3557,16 +3509,13 @@ export const prerender = false;
 
             <!-- Email Live Preview Frame -->
             <div style="flex:1; min-height:360px; max-height:50vh; overflow:hidden; border-radius:12px; border:1px solid var(--border); background:#F8FAFC;">
-                <iframe id="reminder-email-preview-frame" src="/api/automation/send-reminder?to=luqmanf667%40gmail.com" style="width:100%; height:100%; min-height:360px; border:none; display:block;"></iframe>
+                <iframe id="reminder-email-preview-frame" src="about:blank" style="width:100%; height:100%; min-height:360px; border:none; display:block;"></iframe>
             </div>
 
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:11.5px; color:var(--text-muted);">
                 <span>💡 Kustomisasi kredensial Gmail pengirim dapat diatur via <code>SMTP_USER</code> &amp; <code>SMTP_PASS</code> di file <code>.env</code>.</span>
                 <button type="button" class="btn btn-ghost" onclick="document.getElementById('modalEmailReminder').style.display='none'" style="font-size:12px;">Tutup</button>
             </div>
-        </div>
-    </div>
-
         </div>
     </div>
 
@@ -3622,21 +3571,6 @@ export const prerender = false;
                     },
                     verifikasiBebasPustaka: function (q) {
                         return this._call('/api/clearance/check', 'POST', { query: q });
-                    },
-                    konsultasiAiMahasiswa: function (q, npm) {
-                        var self = this;
-                        fetch('/api/ai/chat', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ message: q, npm: npm })
-                        }).then(function (r) { return r.json(); })
-                        .then(function (res) {
-                            if (self._success) {
-                                self._success({ success: res.success, jawaban: res.reply || res.message });
-                            }
-                        }).catch(function (err) {
-                            if (self._failure) self._failure(err);
-                        });
                     },
                     tambahBukuBaru: function (kategori, bukuData) {
                         bukuData.kategori = kategori;
@@ -3918,9 +3852,6 @@ export const prerender = false;
                 }
             }
 
-            var btnClean = document.getElementById("btn-clean-dup");
-            if (btnClean) btnClean.style.display = isSuperadmin ? "flex" : "none";
-
             var btnImportDash = document.getElementById("btn-import-dash");
             if (btnImportDash) btnImportDash.style.display = isSuperadmin ? "flex" : "none";
 
@@ -3932,9 +3863,6 @@ export const prerender = false;
 
             var btnTpl = document.getElementById("btn-template-surat");
             if (btnTpl) btnTpl.style.display = isSuperadmin ? "flex" : "none";
-
-            var btnAuto = document.getElementById("btn-auto-trigger");
-            if (btnAuto) btnAuto.style.display = isSuperadmin ? "flex" : "none";
 
             var btnRekapLab = document.getElementById("btn-rekap-lab");
             if (btnRekapLab) btnRekapLab.style.display = isSuperadmin ? "inline-flex" : "none";
@@ -3964,7 +3892,11 @@ export const prerender = false;
             var remember = document.getElementById("login-remember") ? document.getElementById("login-remember").checked : true;
             var errEl = document.getElementById("login-err");
 
-            if (!u || !p) { errEl.innerText = "Isi username dan password!"; return; }
+            if (!u || !p) {
+                errEl.innerText = "Isi username dan password!";
+                if (window.setLookoutMood) window.setLookoutMood("sad", 1800);
+                return;
+            }
             errEl.innerText = "Memverifikasi..."; 
             window.showLoading(true);
 
@@ -3974,22 +3906,27 @@ export const prerender = false;
                 if (remember) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(user)); } catch (e) { } }
                 else { try { localStorage.removeItem(STORAGE_KEY); } catch (e) { } }
 
-                document.getElementById("login-view").style.display = "none";
+                if (window.setLookoutMood) window.setLookoutMood("happy", 1500);
+                errEl.innerText = "";
 
-                if (user.peran === "Mahasiswa") {
-                    document.getElementById("main-view").style.display = "none";
-                    document.getElementById("student-view").style.display = "block";
-                    window.loadServerData();
-                } else {
-                    document.getElementById("student-view").style.display = "none";
-                    document.getElementById("main-view").style.display = "flex";
-                    var dName = document.getElementById("user-display-name");
-                    if (dName) dName.innerText = user.nama;
-                    var dInit = document.getElementById("user-avatar-initials");
-                    if (dInit && user.nama) dInit.innerText = user.nama.trim().charAt(0).toUpperCase();
-                    window.applyRoleAccess();
-                    window.loadServerData();
-                }
+                setTimeout(function () {
+                    document.getElementById("login-view").style.display = "none";
+
+                    if (user.peran === "Mahasiswa") {
+                        document.getElementById("main-view").style.display = "none";
+                        document.getElementById("student-view").style.display = "block";
+                        window.loadServerData();
+                    } else {
+                        document.getElementById("student-view").style.display = "none";
+                        document.getElementById("main-view").style.display = "flex";
+                        var dName = document.getElementById("user-display-name");
+                        if (dName) dName.innerText = user.nama;
+                        var dInit = document.getElementById("user-avatar-initials");
+                        if (dInit && user.nama) dInit.innerText = user.nama.trim().charAt(0).toUpperCase();
+                        window.applyRoleAccess();
+                        window.loadServerData();
+                    }
+                }, 120);
             };
 
             fetch('/api/auth/login', {
@@ -4004,17 +3941,20 @@ export const prerender = false;
                     onLoginSuccess(res.user, res.token || "");
                 } else {
                     errEl.innerText = res.message || "Username atau kata sandi tidak cocok!";
+                    if (window.setLookoutMood) window.setLookoutMood("sad", 2000);
                 }
             })
             .catch(function () {
                 window.showLoading(false);
                 errEl.innerText = "Gagal memverifikasi login ke server.";
+                if (window.setLookoutMood) window.setLookoutMood("sad", 2000);
             });
         };
 
         window.handleLogout = function () {
         alert("Sampai jumpa lagi, Terimakasih!");
             try { localStorage.removeItem(STORAGE_KEY); } catch (e) { }
+            try { sessionStorage.removeItem("INTEGRAL_SWR_CACHE_V1"); } catch (e) { }
             try { fetch('/api/auth/logout', { method: 'POST' }); } catch (e) { }
             state.user = null
             document.getElementById("main-view").style.display = "none";
@@ -4122,14 +4062,6 @@ export const prerender = false;
             window.stuRenderOpacCatalog();
         };
 
-        window.stuFilterKlaster = function (klaster) {
-            stuCurrentKlaster = klaster;
-            document.querySelectorAll(".cluster-chip-btn").forEach(function (ch) {
-                ch.classList.toggle("active", ch.getAttribute("onclick").indexOf(klaster) > -1);
-            });
-            window.stuRenderOpacCatalog();
-        };
-
         window.stuRenderSpotlight = function () {
             var skripsis = state.bukuPinjam.filter(function (b) { return b.kategori === "Skripsi"; }).slice(0, 3);
             document.getElementById("stu-grid-spotlight").innerHTML = skripsis.map(function (b) {
@@ -4137,7 +4069,13 @@ export const prerender = false;
             }).join('');
         };
 
-        window.stuRenderOpacCatalog = function () {
+        var stuOpacLimit = 48;
+        window.stuRenderOpacCatalog = function (limitOverride) {
+            if (typeof limitOverride === "number") {
+                stuOpacLimit = limitOverride;
+            } else {
+                stuOpacLimit = 48;
+            }
             var q = (document.getElementById("stu-opac-search") ? document.getElementById("stu-opac-search").value : "").toLowerCase();
             var filtered = state.bukuPinjam.filter(function (b) {
                 var matchKat = (stuCurrentKat === "SEMUA" || b.kategori === stuCurrentKat);
@@ -4154,7 +4092,14 @@ export const prerender = false;
             if (filtered.length === 0) {
                 grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--text-muted);">Tidak ada koleksi buku yang cocok.</div>';
             } else {
-                grid.innerHTML = filtered.map(function (b) { return window.stuGenerateBookCardHtml(b); }).join('');
+                var visible = filtered.slice(0, stuOpacLimit);
+                var remaining = filtered.length - visible.length;
+                var moreHtml = remaining > 0
+                    ? '<div style="grid-column:1/-1; text-align:center; padding:12px 0;">' +
+                        '<button type="button" class="btn btn-outline" onclick="window.stuRenderOpacCatalog(' + (stuOpacLimit + 48) + ')">Muat 48 Koleksi Lainnya (Tersisa ' + remaining + ')</button>' +
+                      '</div>'
+                    : '';
+                grid.innerHTML = visible.map(function (b) { return window.stuGenerateBookCardHtml(b); }).join('') + moreHtml;
             }
         };
 
@@ -4225,46 +4170,100 @@ export const prerender = false;
             window.stuRenderOpacCatalog();
         };
 
-        window.loadServerData = function () {
-            window.showLoading(true);
+        window.debounce = function (fn, ms) {
+            var t;
+            return function () {
+                var args = arguments, ctx = this;
+                clearTimeout(t);
+                t = setTimeout(function () { fn.apply(ctx, args); }, ms);
+            };
+        };
+        window.debouncedRenderBuku = window.debounce(function () { if (window.renderTabelBuku) window.renderTabelBuku(); }, 150);
+        window.debouncedRenderMhs = window.debounce(function () { if (window.renderTabelMhs) window.renderTabelMhs(); }, 150);
+        window.debouncedRenderBookGrid = window.debounce(function () { if (window.renderBookGrid) window.renderBookGrid(); }, 150);
+        window.debouncedRenderRiwayat = window.debounce(function () { if (window.renderTabelRiwayat) window.renderTabelRiwayat(); }, 150);
+        window.debouncedFilterLab = window.debounce(function () { if (window.filterLabPage) window.filterLabPage(); }, 150);
+        window.debouncedStuOpac = window.debounce(function () { if (window.stuRenderOpacCatalog) window.stuRenderOpacCatalog(); }, 150);
+
+        var SWR_CACHE_KEY = "INTEGRAL_SWR_CACHE_V1";
+        var activeNavPage = "dashboard";
+        var dirtyViews = { buku: true, mahasiswa: true, peminjaman: true, bookGrid: true, datalist: true, dlBuku: true };
+
+        function applyInitialDataPayload(data) {
+            if (!data) return;
+            state.stats = data.stats || {};
+            state.mahasiswa = data.mahasiswa || [];
+            state.bukuPinjam = data.bukuPinjam || [];
+            state.riwayat = data.riwayat || [];
+            state.bukuRusak = data.bukuRusak || [];
+            if (data.templateSurat) {
+                state.templateSurat = data.templateSurat;
+                try { localStorage.setItem(TEMPLATE_STORAGE_KEY, data.templateSurat); } catch (e) { }
+            }
+
+            if (state.user && state.user.peran === "Mahasiswa") {
+                window.initStudentPortal();
+            } else {
+                dirtyViews = { buku: true, mahasiswa: true, peminjaman: true, bookGrid: true, datalist: true, dlBuku: true };
+                window.renderStats();
+                window.updateKategoriBadges();
+
+                if (activeNavPage === "buku") {
+                    window.buildRakDropdown();
+                    window.renderTabelBuku();
+                    dirtyViews.buku = false;
+                } else if (activeNavPage === "mahasiswa") {
+                    window.buildAngkatanDropdown();
+                    window.renderTabelMhs();
+                    dirtyViews.mahasiswa = false;
+                } else if (activeNavPage === "peminjaman") {
+                    window.renderTabelRiwayat();
+                    dirtyViews.peminjaman = false;
+                    var subBaru = document.getElementById("sub-p-baru");
+                    if (subBaru && subBaru.style.display !== "none") {
+                        window.renderBookGrid();
+                        dirtyViews.bookGrid = false;
+                    }
+                }
+
+                if ((!state.labLogs || state.labLogs.length === 0) && typeof window.loadLabLogs === "function") {
+                    var scheduleLab = window.requestAnimationFrame || function (cb) { return setTimeout(cb, 16); };
+                    scheduleLab(function () { window.loadLabLogs(false); });
+                }
+            }
+        }
+
+        window.loadServerData = function (forceSpinner) {
+            var cacheScope = state.user ? ((state.user.peran || "") + ":" + (state.user.username || state.user.npm || "")) : "anon";
+            var usedCache = false;
+
+            if (!forceSpinner) {
+                try {
+                    var rawCache = sessionStorage.getItem(SWR_CACHE_KEY);
+                    if (rawCache) {
+                        var parsedCache = JSON.parse(rawCache);
+                        if (parsedCache && parsedCache.scope === cacheScope && parsedCache.data) {
+                            applyInitialDataPayload(parsedCache.data);
+                            usedCache = true;
+                        }
+                    }
+                } catch (e) { }
+            }
+
+            if (!usedCache) window.showLoading(true);
             if (isGAS) {
                 google.script.run
                     .withSuccessHandler(function (res) {
                         window.showLoading(false);
-                        if (res.success) {
-                            state.stats = res.data.stats;
-                            state.mahasiswa = res.data.mahasiswa;
-                            state.bukuPinjam = res.data.bukuPinjam;
-                            state.riwayat = res.data.riwayat;
-                            state.bukuRusak = res.data.bukuRusak || [];
-                            if (res.data.templateSurat) {
-                                state.templateSurat = res.data.templateSurat;
-                                try { localStorage.setItem(TEMPLATE_STORAGE_KEY, res.data.templateSurat); } catch (e) { }
-                            }
-
-                            if (state.user && state.user.peran === "Mahasiswa") {
-                                window.initStudentPortal();
-                            } else {
-                                window.renderStats();
-                                window.updateKategoriBadges();
-                                window.buildAngkatanDropdown();
-                                window.buildRakDropdown();
-                                window.renderDatalistMhs();
-                                window.renderTabelBuku();
-                                window.renderTabelMhs();
-                                window.renderBookGrid();
-                                window.renderTabelRiwayat();
-                            }
-
-                            var dlBuku = document.getElementById("dl-buku-scan");
-                            if (dlBuku) {
-                                dlBuku.innerHTML = state.bukuPinjam.map(function (b) {
-                                    return '<option value="' + b.judul + '">[' + b.id + '] ' + b.kategori + '</option>';
-                                }).join('');
-                            }
+                        if (res && res.success) {
+                            try {
+                                sessionStorage.setItem(SWR_CACHE_KEY, JSON.stringify({ scope: cacheScope, ts: Date.now(), data: res.data }));
+                            } catch (e) { }
+                            applyInitialDataPayload(res.data);
                         }
                     }).withFailureHandler(function (err) {
-                        window.showLoading(false); window.showToast("Gagal memuat data: " + (err.message || err), "error");
+                        window.showLoading(false);
+                        if (!usedCache) window.showToast("Gagal memuat data: " + (err.message || err), "error");
                     }).getInitialData();
             } else {
                 setTimeout(function () {
@@ -4286,6 +4285,7 @@ export const prerender = false;
             document.getElementById("stat-stok").innerText = state.stats.totalStok || 0;
             document.getElementById("stat-mhs").innerText = state.stats.mahasiswa || 0;
             document.getElementById("stat-aktif").innerText = state.stats.aktif || 0;
+            if (window.renderCorbelAnalytics) window.renderCorbelAnalytics(state);
         };
 
         window.updateKategoriBadges = function () {
@@ -4306,6 +4306,7 @@ export const prerender = false;
         };
 
         window.navTo = function (page) {
+            activeNavPage = page;
             window.toggleSidebar(false);
             document.querySelectorAll(".nav-item").forEach(function (b) { b.classList.remove("active"); });
             document.querySelectorAll(".main-body > div").forEach(function (d) {
@@ -4315,7 +4316,6 @@ export const prerender = false;
             var targetPage = document.getElementById("page-" + page);
             if (targetPage) {
                 targetPage.style.display = "block";
-                void targetPage.offsetWidth;
                 targetPage.classList.add("view-enter");
             }
             var btn = document.getElementById("btn-" + (page === "peminjaman" ? "pinjam" : (page === "mahasiswa" ? "mhs" : page)));
@@ -4331,18 +4331,42 @@ export const prerender = false;
                     "rekap": "/ Rekapitulasi & Statistik",
                     "lab": "/ Peminjaman Akses Laboratorium TI"
                 };
-                subTitle.style.opacity = "0.2";
-                setTimeout(function () {
-                    subTitle.innerText = mapTitle[page] || "/ Ruang Baca & Sirkulasi TI UNIROW";
-                    subTitle.style.opacity = "1";
-                }, 120);
+                subTitle.innerText = mapTitle[page] || "/ Ruang Baca & Sirkulasi TI UNIROW";
+                subTitle.style.opacity = "1";
             }
 
             if (page === "buku") {
                 window.kembaliKePilihanKategori();
-            }
-            if (page === "lab") {
-                window.loadLabLogs(false);
+                if (dirtyViews.buku) {
+                    window.buildRakDropdown();
+                    dirtyViews.buku = false;
+                }
+            } else if (page === "mahasiswa") {
+                if (dirtyViews.mahasiswa) {
+                    window.buildAngkatanDropdown();
+                    window.renderTabelMhs();
+                    dirtyViews.mahasiswa = false;
+                }
+            } else if (page === "peminjaman") {
+                if (dirtyViews.peminjaman) {
+                    window.renderTabelRiwayat();
+                    dirtyViews.peminjaman = false;
+                }
+                if (dirtyViews.datalist) {
+                    window.renderDatalistMhs();
+                    dirtyViews.datalist = false;
+                }
+                var subBaru = document.getElementById("sub-p-baru");
+                if (subBaru && subBaru.style.display !== "none" && dirtyViews.bookGrid) {
+                    window.renderBookGrid();
+                    dirtyViews.bookGrid = false;
+                }
+            } else if (page === "lab") {
+                if (!state.labLogs || state.labLogs.length === 0) {
+                    window.loadLabLogs(false);
+                } else {
+                    window.renderLabPage();
+                }
             }
         };
 
@@ -4355,8 +4379,6 @@ export const prerender = false;
             var tableView = document.getElementById("buku-table-view");
             landingView.style.display = "none";
             tableView.style.display = "block";
-            tableView.classList.remove("view-enter");
-            void tableView.offsetWidth;
             tableView.classList.add("view-enter");
 
             var iconEl = document.getElementById("kat-active-icon");
@@ -4769,10 +4791,10 @@ export const prerender = false;
         window.pageMhsStep = function (step) { pageMhs += step; window.renderTabelMhs(); };
 
         window.renderDatalistMhs = function () {
-            document.getElementById("dl-mhs").innerHTML = state.mahasiswa.map(function (m) {
-                return '<option value="' + m.npm + ' - ' + m.nama + '">' + m.nama + ' (' + m.npm + ')</option>' +
-                    '<option value="' + m.npm + '">' + m.nama + '</option>' +
-                    '<option value="' + m.nama + '">' + m.npm + '</option>';
+            var dl = document.getElementById("dl-mhs");
+            if (!dl) return;
+            dl.innerHTML = state.mahasiswa.map(function (m) {
+                return '<option value="' + m.npm + ' - ' + m.nama + '">' + m.nama + '</option>';
             }).join('');
         };
 
@@ -4782,11 +4804,24 @@ export const prerender = false;
             elBaru.style.display = tab === "baru" ? "block" : "none";
             elRiwayat.style.display = tab === "riwayat" ? "block" : "none";
             var activeEl = tab === "baru" ? elBaru : elRiwayat;
-            activeEl.classList.remove("view-enter");
-            void activeEl.offsetWidth;
             activeEl.classList.add("view-enter");
             document.getElementById("tab-p-baru").classList.toggle("active", tab === "baru");
             document.getElementById("tab-p-riwayat").classList.toggle("active", tab === "riwayat");
+            if (tab === "baru") {
+                if (dirtyViews.bookGrid) {
+                    window.renderBookGrid();
+                    dirtyViews.bookGrid = false;
+                }
+                if (dirtyViews.dlBuku) {
+                    var dlBuku = document.getElementById("dl-buku-scan");
+                    if (dlBuku) {
+                        dlBuku.innerHTML = state.bukuPinjam.map(function (b) {
+                            return '<option value="' + b.judul + '">[' + b.id + '] ' + b.kategori + '</option>';
+                        }).join('');
+                    }
+                    dirtyViews.dlBuku = false;
+                }
+            }
         };
 
         window.filterKategoriPinjam = function (kat) {
@@ -4797,7 +4832,13 @@ export const prerender = false;
             window.renderBookGrid();
         };
 
-        window.renderBookGrid = function () {
+        var bookGridLimit = 48;
+        window.renderBookGrid = function (limitOverride) {
+            if (typeof limitOverride === "number") {
+                bookGridLimit = limitOverride;
+            } else {
+                bookGridLimit = 48;
+            }
             var q = (document.getElementById("cari-buku-grid").value || "").toLowerCase();
             var list = state.bukuPinjam.filter(function (b) {
                 var cleanId = String(b.id).replace(/\.0$/, '');
@@ -4809,7 +4850,14 @@ export const prerender = false;
             if (list.length === 0) {
                 grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--text-muted); font-size:13px;">Tidak ada koleksi buku yang cocok dengan filter atau pencarian.</div>';
             } else {
-                grid.innerHTML = list.map(function (b) {
+                var visible = list.slice(0, bookGridLimit);
+                var remaining = list.length - visible.length;
+                var moreHtml = remaining > 0
+                    ? '<div style="grid-column:1/-1; text-align:center; padding:12px 0;">' +
+                        '<button type="button" class="btn btn-outline" onclick="window.renderBookGrid(' + (bookGridLimit + 48) + ')">Muat 48 Koleksi Lainnya (Tersisa ' + remaining + ')</button>' +
+                      '</div>'
+                    : '';
+                grid.innerHTML = visible.map(function (b) {
                     var cleanId = String(b.id).replace(/\.0$/, '');
                     var isSel = selectedBukuIds.indexOf(String(b.id)) > -1 || selectedBukuIds.indexOf(cleanId) > -1;
                     return '<div class="book-card ' + (isSel ? 'selected' : '') + '" onclick="window.toggleSelectBuku(\'' + cleanId + '\')">' +
@@ -4828,7 +4876,7 @@ export const prerender = false;
                             '</span>' +
                         '</div>' +
                     '</div>';
-                }).join('');
+                }).join('') + moreHtml;
             }
             var countEl = document.getElementById("count-buku-terpilih");
             if (countEl) countEl.innerText = selectedBukuIds.length + " / 2 Terpilih";
@@ -4953,6 +5001,7 @@ export const prerender = false;
             document.getElementById("mdl-batas").innerText = r.batasKembali;
             document.getElementById("mdl-status").className = "pill pill-" + r.status;
             document.getElementById("mdl-status").innerText = r.status.toUpperCase();
+            if (window.updateDetailDrawerStepper) window.updateDetailDrawerStepper(r.status);
 
             var dendaBox = document.getElementById("mdl-denda-box");
             if (r.status !== "dikembalikan" && (r.status === "terlambat" || (r.denda && r.denda !== "-" && r.denda !== "0"))) {
@@ -5071,48 +5120,6 @@ export const prerender = false;
             }
         };
 
-        window.syncDenda = function () {
-            window.askConfirm("Kalkulasi denda keterlambatan untuk seluruh transaksi aktif?", function () {
-                window.showLoading(true);
-                if (isGAS) {
-                    google.script.run
-                        .withSuccessHandler(function (res) {
-                            window.showLoading(false);
-                            window.showToast(res.message, "success");
-                            window.loadServerData();
-                        }).perbaruiDendaOtomatis();
-                } else {
-                    setTimeout(function () {
-                        window.showLoading(false);
-                        window.showToast("Denda diperbarui!", "success");
-                    }, 200);
-                }
-            }, "Update Denda");
-        };
-
-        window.cleanDuplicates = function () {
-            if (!state.user || state.user.peran !== "Superadmin") {
-                window.showToast("Akses Ditolak: Membersihkan data ganda memerlukan otorisasi Superadmin!", "error");
-                return;
-            }
-            window.askConfirm("Satukan transaksi peminjam yang sama di hari yang sama?", function () {
-                window.showLoading(true);
-                if (isGAS) {
-                    google.script.run
-                        .withSuccessHandler(function (res) {
-                            window.showLoading(false);
-                            window.showToast(res.message, "success");
-                            window.loadServerData();
-                        }).bersihkanDataGandaSemua();
-                } else {
-                    setTimeout(function () {
-                        window.showLoading(false);
-                        window.showToast("Data ganda dibersihkan!", "success");
-                    }, 200);
-                }
-            }, "Bersihkan Data Ganda");
-        };
-
         window.eksekusiBotReminder = function () {
             window.openModalEmailReminder();
         };
@@ -5195,158 +5202,6 @@ export const prerender = false;
                 }
                 window.showToast("Gagal memproses email reminder.", "error");
             }
-        };
-
-        /* === SISTEM OTOMATISASI HARIAN & SIRKULASI TERJADWAL === */
-        window.openModalAutoTrigger = function () {
-            if (!state.user || state.user.peran !== "Superadmin") {
-                window.showToast("Akses Ditolak: Fitur otomatisasi hanya untuk Superadmin!", "error");
-                return;
-            }
-            document.getElementById("modalAutoTrigger").style.display = "flex";
-            var resBox = document.getElementById("auto-trigger-run-result");
-            if (resBox) resBox.style.display = "none";
-            window.muatStatusAutoTrigger();
-        };
-
-        window.muatStatusAutoTrigger = function () {
-            var badgeEl = document.getElementById("auto-trigger-status-badge");
-            var lastRunEl = document.getElementById("auto-trigger-last-run");
-            var btnToggle = document.getElementById("btn-toggle-auto-trigger");
-
-            var isAktif = localStorage.getItem("INTEGRAL_AUTO_ACTIVE") !== "false";
-            var savedLastRun = localStorage.getItem("INTEGRAL_AUTO_LAST_RUN") || "Hari ini, 08:00 WIB (Selesai)";
-
-            if (isAktif) {
-                badgeEl.className = "pill pill-aktif";
-                badgeEl.innerHTML = '<span class="pulse-dot" style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#10B981; margin-right:5px;"></span> AKTIF (Tiap Hari 08:00 WIB)';
-                if (btnToggle) {
-                    btnToggle.className = "btn btn-outline";
-                    btnToggle.style.color = "#EF4444";
-                    btnToggle.style.borderColor = "#FCA5A5";
-                    btnToggle.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg> Nonaktifkan Otomatisasi';
-                }
-            } else {
-                badgeEl.className = "pill";
-                badgeEl.style.background = "#F1F5F9";
-                badgeEl.style.color = "#64748B";
-                badgeEl.innerHTML = '⚪ DINONAKTIFKAN';
-                if (btnToggle) {
-                    btnToggle.className = "btn btn-primary";
-                    btnToggle.style.color = "#FFFFFF";
-                    btnToggle.style.borderColor = "var(--accent)";
-                    btnToggle.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Aktifkan Otomatisasi (08:00)';
-                }
-            }
-            if (lastRunEl) lastRunEl.innerText = savedLastRun;
-
-            // Fetch live status from API
-            fetch('/api/automation/status')
-                .then(function (r) { return r.json(); })
-                .then(function (res) {
-                    if (res.success) {
-                        if (res.lastRun) {
-                            lastRunEl.innerText = res.lastRun;
-                            localStorage.setItem("INTEGRAL_AUTO_LAST_RUN", res.lastRun);
-                        }
-                    }
-                }).catch(function () {});
-        };
-
-        window.toggleAutoTrigger = function () {
-            var cur = localStorage.getItem("INTEGRAL_AUTO_ACTIVE") !== "false";
-            var next = !cur;
-            localStorage.setItem("INTEGRAL_AUTO_ACTIVE", String(next));
-            
-            fetch('/api/automation/status', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ active: next })
-            }).then(function (r) { return r.json(); })
-              .then(function (res) {
-                  window.showToast(res.message || (next ? "Otomatisasi 08:00 WIB diaktifkan!" : "Otomatisasi dinonaktifkan."), next ? "success" : "info");
-                  window.muatStatusAutoTrigger();
-              }).catch(function () {
-                  window.showToast(next ? "Otomatisasi diaktifkan secara lokal!" : "Otomatisasi dinonaktifkan.", next ? "success" : "info");
-                  window.muatStatusAutoTrigger();
-              });
-        };
-
-        window.eksekusiAutoTriggerManual = function () {
-            var btn = document.getElementById("btn-run-auto-now");
-            if (btn) btn.disabled = true;
-            window.showLoading(true);
-
-            // Audit sirkulasi lokal: Terlambat dihitung HANYA ketika melewati hari H (mulai H+1)
-            var now = new Date();
-            var todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-            var overdueCount = 0;
-            var totalDendaCalculated = 0;
-
-            if (state.riwayat && state.riwayat.length > 0) {
-                state.riwayat.forEach(function (r) {
-                    if (r.status !== 'dikembalikan' && r.tglHarusKembali) {
-                        var due = new Date(r.tglHarusKembali);
-                        if (!isNaN(due.getTime())) {
-                            var dueMidnight = new Date(due.getFullYear(), due.getMonth(), due.getDate()).getTime();
-                            var diff = Math.round((todayMidnight - dueMidnight) / (1000 * 60 * 60 * 24));
-                            if (diff > 0) {
-                                // Melewati Hari H (H+1 dst): denda berjalan
-                                overdueCount++;
-                                var d = diff * 1000;
-                                totalDendaCalculated += d;
-                                r.status = 'terlambat';
-                                r.hariTerlambat = diff;
-                                r.denda = 'Rp ' + d.toLocaleString('id-ID');
-                            } else {
-                                // Hari H (diff === 0) atau H-1 (diff < 0): Belum terlambat & Bebas Denda
-                                if (r.status === 'terlambat') r.status = 'aktif';
-                                r.hariTerlambat = 0;
-                                r.denda = '-';
-                            }
-                        }
-                    }
-                });
-            }
-
-            // Call API
-            fetch('/api/automation/run', { method: 'POST' })
-                .then(function (r) { return r.json(); })
-                .then(function (res) {
-                    window.showLoading(false);
-                    if (btn) btn.disabled = false;
-
-                    var timeStr = res.timestamp || (now.getDate() + " Nov " + now.getFullYear() + " " + String(now.getHours()).padStart(2, '0') + ":" + String(now.getMinutes()).padStart(2, '0') + " WIB");
-                    localStorage.setItem("INTEGRAL_AUTO_LAST_RUN", timeStr + " (Manual)");
-
-                    var st = res.stats || {};
-                    var checkedVal = st.checked !== undefined ? st.checked : state.riwayat.filter(function(x){ return x.status !== 'dikembalikan'; }).length;
-                    var overdueVal = st.overdue !== undefined ? st.overdue : overdueCount;
-                    var fineVal = st.totalFine !== undefined ? st.totalFine : totalDendaCalculated;
-                    var mailVal = st.emailsSent !== undefined ? st.emailsSent : overdueVal;
-
-                    var resBox = document.getElementById("auto-trigger-run-result");
-                    var resDesc = document.getElementById("auto-run-result-desc");
-                    if (resBox && resDesc) {
-                        resBox.style.display = "block";
-                        resDesc.innerHTML = 
-                            "• <strong>" + checkedVal + " Peminjaman Aktif</strong> diperiksa menyeluruh.<br>" +
-                            "• <strong>" + overdueVal + " Transaksi Terlambat</strong> terdeteksi.<br>" +
-                            "• Akumulasi Denda Berjalan: <strong>Rp " + Number(fineVal || 0).toLocaleString('id-ID') + "</strong>.<br>" +
-                            "• Email Pengingat Terkirim: <strong>" + mailVal + " Mahasiswa</strong>.";
-                    }
-
-                    window.muatStatusAutoTrigger();
-                    window.loadServerData();
-                    window.showToast(res.message || "Siklus otomatisasi berhasil dieksekusi!", "success");
-                })
-                .catch(function () {
-                    window.showLoading(false);
-                    if (btn) btn.disabled = false;
-                    window.muatStatusAutoTrigger();
-                    window.renderTabelRiwayat();
-                    window.showToast("Audit peminjaman selesai diperbarui!", "success");
-                });
         };
 
         /* === SISTEM EDITOR TEMPLATE SURAT BEBAS RUANG BACA === */
@@ -6231,6 +6086,7 @@ export const prerender = false;
                     }).join('');
                 }
             }
+            if (window.renderCorbelAnalytics) window.renderCorbelAnalytics(state);
         };
 
         window.openModalCheckinLab = function (preselectedLab) {
@@ -6665,6 +6521,7 @@ export const prerender = false;
             } catch (e) { }
         });
     </script>
+    <script is:inline src="/themes/corbel-lookout.js?v=2026-corbel-v2"></script>
 </body>
 
 </html>

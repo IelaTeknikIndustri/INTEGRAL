@@ -50,17 +50,67 @@ function formatTglIndo(tglVal: string): string {
   return `${dd} ${mm} ${yyyy}`;
 }
 
+let cachedCsvRows: string[][] | null = null;
+
+function getFallbackCsvRows(): string[][] {
+  if (cachedCsvRows !== null) return cachedCsvRows;
+  const csvPath = path.resolve('supabase_csv/peminjaman_history.csv');
+  if (fs.existsSync(csvPath)) {
+    const csvContent = fs.readFileSync(csvPath, 'utf-8');
+    cachedCsvRows = parseCSV(csvContent);
+  } else {
+    cachedCsvRows = [];
+  }
+  return cachedCsvRows;
+}
+
 export const GET: APIRoute = async ({ request, cookies }) => {
   const authUser = getAuthenticatedIntegralUser(request, cookies);
   const isStaff = Boolean(authUser && ['superadmin', 'aslab', 'admin'].includes(String(authUser.peran || '').toLowerCase()));
   try {
-    // 1. Ambil seluruh koleksi buku dari Supabase
-    const { data: collections = [], error: colErr } = await supabaseAdmin
-      .from('collections')
-      .select('id, judul, penulis, tahun_terbit, stok, rak, kategori')
-      .order('id', { ascending: true });
+    // Jalankan seluruh query Supabase secara paralel agar respon API jauh lebih cepat
+    const [
+      { data: collectionsData, error: colErr },
+      { data: studentsData, error: stuErr },
+      { data: dbLoansData },
+      { data: damagedData },
+      { data: tplRowData }
+    ] = await Promise.all([
+      supabaseAdmin
+        .from('collections')
+        .select('id, judul, penulis, tahun_terbit, stok, rak, kategori')
+        .order('id', { ascending: true }),
+      supabaseAdmin
+        .from('students')
+        .select('npm, nama, angkatan, status, email, no_hp')
+        .order('nama', { ascending: true }),
+      supabaseAdmin
+        .from('loans')
+        .select(`
+          id, student_npm, tgl_pinjam, batas_kembali, status, total_denda, hari_terlambat, tgl_kembali, created_at,
+          students(nama),
+          loan_items(id, status, collections(judul, rak))
+        `)
+        .order('tgl_pinjam', { ascending: false }),
+      supabaseAdmin
+        .from('damaged_books')
+        .select('*')
+        .order('id', { ascending: false }),
+      supabaseAdmin
+        .from('configs')
+        .select('value')
+        .eq('key', 'TEMPLATE_SURAT_BEBAS')
+        .maybeSingle()
+    ]);
 
     if (colErr) throw colErr;
+    if (stuErr) throw stuErr;
+
+    const collections = collectionsData || [];
+    const students = studentsData || [];
+    const dbLoans = dbLoansData || [];
+    const damaged = damagedData || [];
+    const tplRow = tplRowData || null;
 
     const collectionMap = new Map<string, any>();
     for (const c of collections) {
@@ -70,14 +120,6 @@ export const GET: APIRoute = async ({ request, cookies }) => {
       collectionMap.set(cleanId, c);
     }
 
-    // 2. Ambil seluruh mahasiswa dari Supabase
-    const { data: students = [], error: stuErr } = await supabaseAdmin
-      .from('students')
-      .select('npm, nama, angkatan, status, email, no_hp')
-      .order('nama', { ascending: true });
-
-    if (stuErr) throw stuErr;
-
     // Map student lookup for name and NPM
     const studentMap = new Map<string, string>();
     for (const s of students) {
@@ -85,16 +127,6 @@ export const GET: APIRoute = async ({ request, cookies }) => {
       studentMap.set(cleanNpm, s.nama.toUpperCase());
       studentMap.set(cleanNpm + '.0', s.nama.toUpperCase());
     }
-
-    // 3. Ambil riwayat peminjaman dari tabel loans Supabase (sumber utama)
-    const { data: dbLoans = [] } = await supabaseAdmin
-      .from('loans')
-      .select(`
-        id, student_npm, tgl_pinjam, batas_kembali, status, total_denda, hari_terlambat, tgl_kembali, created_at,
-        students(nama),
-        loan_items(id, status, collections(judul, rak))
-      `)
-      .order('tgl_pinjam', { ascending: false });
 
     let riwayat: any[] = [];
     const seenMap = new Set<string>();
@@ -165,11 +197,9 @@ export const GET: APIRoute = async ({ request, cookies }) => {
       }
     }
 
-    // Fallback: Jika ada data di CSV yang belum ada di Supabase, tambahkan tanpa duplikasi
-    const csvPath = path.resolve('supabase_csv/peminjaman_history.csv');
-    if (fs.existsSync(csvPath)) {
-      const csvContent = fs.readFileSync(csvPath, 'utf-8');
-      const rows = parseCSV(csvContent);
+    // Fallback: Jika ada data di CSV yang belum ada di Supabase, tambahkan tanpa duplikasi (cached di memori)
+    const rows = getFallbackCsvRows();
+    if (rows.length > 1) {
 
       for (let i = 1; i < rows.length; i++) {
         const row = rows[i];
@@ -224,12 +254,7 @@ export const GET: APIRoute = async ({ request, cookies }) => {
       }
     }
 
-    // Ambil buku rusak dari Supabase jika ada dan perkaya dengan detail koleksi
-    const { data: damaged = [] } = await supabaseAdmin
-      .from('damaged_books')
-      .select('*')
-      .order('id', { ascending: false });
-
+    // Buku rusak dari hasil Promise.all di atas, diperkaya dengan detail koleksi
     const bukuRusakList = (damaged || []).map((d, idx) => {
       const colIdStr = String(d.collection_id || '').trim();
       const colInfo = collectionMap.get(colIdStr) || collectionMap.get(colIdStr.replace(/\.0$/, ''));
@@ -264,12 +289,23 @@ export const GET: APIRoute = async ({ request, cookies }) => {
       else if (st === 'dikembalikan') cKembali++;
     });
 
-    // Ambil template surat resmi dari configs
-    const { data: tplRow } = await supabaseAdmin
-      .from('configs')
-      .select('value')
-      .eq('key', 'TEMPLATE_SURAT_BEBAS')
-      .maybeSingle();
+    const isStudentUser = Boolean(authUser && !isStaff);
+    const ownNpm = isStudentUser ? String((authUser as any).npm || (authUser as any).username || '').replace(/\.0$/, '').trim() : '';
+    const ownNameLower = isStudentUser ? String((authUser as any).nama || '').trim().toLowerCase() : '';
+
+    const filteredStudents = isStudentUser
+      ? students.filter(s => String(s.npm || '').replace(/\.0$/, '').trim() === ownNpm)
+      : students;
+
+    const filteredRiwayat = isStudentUser
+      ? riwayat.filter(r => {
+          const rNpm = String(r.npm || '').replace(/\.0$/, '').trim();
+          const rMhs = String(r.mahasiswa || '').toLowerCase();
+          return (ownNpm && rNpm === ownNpm) ||
+                 (ownNameLower && rMhs.includes(ownNameLower)) ||
+                 (ownNpm && String(r.mahasiswa || '').includes(ownNpm));
+        })
+      : riwayat;
 
     return new Response(JSON.stringify({
       success: true,
@@ -285,7 +321,7 @@ export const GET: APIRoute = async ({ request, cookies }) => {
           terlambat: cTerlambat,
           dikembalikan: cKembali
         },
-        mahasiswa: students.map((s, idx) => {
+        mahasiswa: filteredStudents.map((s, idx) => {
           const cleanNpm = String(s.npm || '').replace(/\.0$/, '');
           const isOwnStudent = Boolean(authUser && String(authUser.npm || authUser.username || '').replace(/\.0$/, '') === cleanNpm);
           const canViewPii = isStaff || isOwnStudent;
@@ -310,7 +346,7 @@ export const GET: APIRoute = async ({ request, cookies }) => {
           keterangan: (c as any).keterangan || '-'
         })),
         bukuRusak: bukuRusakList,
-        riwayat: riwayat
+        riwayat: filteredRiwayat
       }
     }), {
       status: 200,
